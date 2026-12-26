@@ -6,7 +6,7 @@ export const DATA = {
   locationLink: "https://www.google.com/maps/place/Seattle",
   description:
     "Tosin Ogunjobi is a software engineer at Microsoft who builds backend services, APIs, mobile products, and Bitcoin software. Based in Seattle, WA.",
-  focus: "Distributed systems, APIs, Bitcoin, mobile",
+  focus: "Distributed systems, APIs, AI, security, fintech, Bitcoin, mobile",
   summary: [
     "I'm a software engineer with a strong foundation in system design and experience building scalable, production-grade applications and services. My work spans mobile development, backend services, and cloud infrastructure, with hands-on experience in real-time data, authentication, subscriptions, monitoring, and AI-powered features.",
     "At Microsoft I've shipped Transcript Translations and Audio Descriptions in Microsoft Stream, and agentic experiences within Office AI. In my own time I build cross-platform iOS and Android products, integrate LLM APIs, and contribute to open source, with a focus on advancing Bitcoin through practical, security-focused software.",
