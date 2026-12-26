@@ -1,5 +1,4 @@
 import { MetadataRoute } from 'next';
-import { DATA } from "@/data/resume";
 import fs from 'fs';
 import path from 'path';
 
@@ -28,32 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/blog`,
-      lastModified: getFileModDate('src/app/blog/page.tsx'),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/videos`,
-      lastModified: getFileModDate('src/app/videos/page.tsx'),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/gadgets`,
-      lastModified: getFileModDate('src/app/gadgets/page.tsx'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/projects`,
       lastModified: getFileModDate('src/app/projects/page.tsx'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/cli`,
-      lastModified: getFileModDate('src/app/cli/page.tsx'),
       changeFrequency: 'monthly',
       priority: 0.7,
     },

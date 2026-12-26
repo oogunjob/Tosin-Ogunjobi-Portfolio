@@ -1,41 +1,39 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import dynamic from "next/dynamic";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { DATA } from "@/data/resume";
-import { ProjectSkeleton } from "@/components/skeletons/project-skeleton";
-import { BorderBeam } from "@/components/magicui/border-beam";
+import { ProjectLinks } from "@/components/site/project-links";
+import { Reveal } from "@/components/site/reveal";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Projects",
-  description: "Check out my latest projects and experiments.",
+  description: "Apps, tools, and experiments by Tosin Ogunjobi.",
+  alternates: { canonical: "/projects" },
 };
-
-const BLUR_FADE_DELAY = 0.04;
-
-const ProjectCard = dynamic(() => import("@/components/project-card").then(mod => mod.ProjectCard), {
-  loading: () => <ProjectSkeleton />
-});
 
 export default function ProjectsPage() {
   return (
-    <section>
-      <BlurFade delay={BLUR_FADE_DELAY}>
-        <h1 className="font-medium text-2xl mb-8 tracking-tighter">Projects</h1>
-      </BlurFade>
-      <div className="grid grid-cols-1 gap-6">
-        {DATA.projects.map((project, id) => (
-          <BlurFade key={project.title} delay={BLUR_FADE_DELAY * 2 + id * 0.05}>
-            <div className="relative overflow-hidden rounded-xl">
-              <BorderBeam
-                duration={4}
-                size={300}
-                reverse
-                className="from-transparent via-purple-500 to-transparent"
-              />
-              <ProjectCard {...project} />
-            </div>
-          </BlurFade>
-        ))}
+    <main className="wrap">
+      <div className="page-head">
+        <h1>Projects</h1>
+        <Link className="lnk" href="/">
+          Back home
+        </Link>
       </div>
-    </section>
+      {DATA.projects.map((p) => (
+        <Reveal key={p.title} className="row">
+          <p className="row-when">{p.dates.replace(" - ", " to ").replace("Present", "present")}</p>
+          <div>
+            <h2>{p.title}</h2>
+            <p>{p.description}</p>
+            <ul className="chips">
+              {p.technologies.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <ProjectLinks links={p.links} project={p.title} />
+          </div>
+        </Reveal>
+      ))}
+    </main>
   );
 }

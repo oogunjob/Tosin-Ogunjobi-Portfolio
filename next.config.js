@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   transpilePackages: ['three'],
-  // Your other config settings
+  // Pages that were removed in the redesign
+  async redirects() {
+    return [
+      { source: "/gadgets", destination: "/", permanent: true },
+      { source: "/cli", destination: "/", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {
