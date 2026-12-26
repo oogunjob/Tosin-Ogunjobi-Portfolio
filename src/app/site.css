@@ -4,6 +4,7 @@
   --card-white: #ffffff;
   --ink: #000000;
   --orange: #f7931a;
+  --navy: #1b2f5b;
   --soft: #3a352c;
   --dim: #6a6253;
   --hair: rgba(0, 0, 0, 0.16);
@@ -169,13 +170,13 @@ h1, h2, h3 { font-weight: 760; font-stretch: 112%; letter-spacing: -0.025em; lin
 .proj + .proj { border-top: var(--line); }
 .proj-art { height: 180px; border-bottom: var(--line); overflow: hidden; }
 .proj-art svg { display: block; width: 100%; height: 100%; }
-.art-compass { background: var(--ink); }
+.art-compass { background: var(--navy); }
 .tick { stroke: var(--paper); stroke-width: 2; opacity: .55; }
 .tick-main { stroke-width: 4; opacity: 1; }
 .ring { fill: none; stroke: var(--paper); stroke-width: 2; opacity: .55; }
 .north { fill: var(--orange); }
 .south { fill: var(--paper); }
-.pivot { fill: var(--ink); stroke: var(--paper); stroke-width: 3; }
+.pivot { fill: var(--navy); stroke: var(--paper); stroke-width: 3; }
 .dial, .needle { transform-origin: 240px 150px; }
 .dial { animation: dial 60s linear infinite; }
 .needle { animation: seek 9s ease-in-out infinite; }
