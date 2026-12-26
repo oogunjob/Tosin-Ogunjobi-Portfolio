@@ -1,73 +1,46 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
-import type { Metadata } from "next";
-import { Inter as FontSans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import Script from "next/script";
-import "./globals.css";
-import { ScrollProgress } from "@/components/scroll-progress";
-import { JsonLd } from "@/components/json-ld";
-// import { PageBackground } from "@/components/page-background";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/react";
-import { GoogleAnalytics } from '@next/third-parties/google'
 import { SpeedInsights } from "@vercel/speed-insights/react";
-// import { SmoothCursor } from "@/components/ui/smooth-cursor";
-import { CommandPalette } from "@/components/command-palette";
+import { JsonLd } from "@/components/json-ld";
+import { Footer } from "@/components/site/footer";
+import { Header } from "@/components/site/header";
+import { DATA } from "@/data/resume";
+import "./globals.css";
+import "./site.css";
 
-const fontSans = FontSans({
-  subsets: ["latin"],
+const archivo = localFont({
+  src: "../fonts/archivo-latin-wdth-normal.woff2",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   variable: "--font-sans",
 });
 
+const plexMono = localFont({
+  src: [
+    { path: "../fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500" },
+  ],
+  variable: "--font-mono",
+});
+
+const title = "Tosin Ogunjobi | Software Engineer";
+
+export const viewport: Viewport = { themeColor: "#F5EFE1", colorScheme: "light" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
-  title: {
-    default: "Tosin Ogunjobi | Full Stack Developer",
-    template: `%s | Tosin Ogunjobi`,
-  },
-  description: "Tosin Ogunjobi is a Full Stack Developer from St. Louis, with expertise in React, Next.js, TypeScript and Node.js. I create modern web applications and have a passion for clean, efficient code. View my portfolio to see my latest projects and technical blog posts.",
-  keywords: ["Tosin Ogunjobi", "Full Stack Developer", "React Developer", "Next.js Developer", "TypeScript Developer", "Node.js Developer", "Web Developer St. Louis", "Software Engineer"],
-  authors: [{ name: "Tosin Ogunjobi" }],
-  creator: "Tosin Ogunjobi",
-  publisher: "Tosin Ogunjobi",
-  alternates: {
-    canonical: DATA.url,
-  },
-  openGraph: {
-    title: "Tosin Ogunjobi | Full Stack Developer",
-    description: "Full Stack Developer specializing in React, Next.js, TypeScript and Node.js. Check out my portfolio, projects and blog posts.",
-    url: DATA.url,
-    siteName: "Tosin Ogunjobi - Portfolio",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: `${DATA.url}/me.png`,
-        width: 1200,
-        height: 630,
-        alt: "Tosin Ogunjobi - Full Stack Developer"
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Tosin Ogunjobi | Full Stack Developer',
-    description: 'Full Stack Developer specializing in React, Next.js, TypeScript and Node.js',
-    images: [`${DATA.url}/me.png`],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  title: { default: title, template: "%s | Tosin Ogunjobi" },
+  description: DATA.description,
+  keywords: ["Tosin Ogunjobi", "Software Engineer", "Backend Engineer", "API Developer", "Distributed Systems", "Bitcoin Developer", "Mobile Developer", "Seattle"],
+  authors: [{ name: DATA.name, url: DATA.url }],
+  creator: DATA.name,
+  alternates: { canonical: "/" },
+  openGraph: { title, description: DATA.description, url: "/", siteName: DATA.name, locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description: DATA.description, creator: "@tosinxogunjobi" },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: "/favicons/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
@@ -99,63 +72,34 @@ export const metadata: Metadata = {
     ],
   },
   manifest: "/favicons/manifest.json?v=2",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "Tosin Ogunjobi",
-  },
-  other: {
-    "msapplication-TileColor": "#ffffff",
-    "theme-color": "#ffffff",
-  },
+  appleWebApp: { capable: true, statusBarStyle: "default", title: DATA.name },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={cn(fontSans.variable, "font-sans antialiased")}>
-        {/* <SmoothCursor /> */}
-        {/* Background container */}
-        {/* <div className="fixed inset-0 z-[-1]">
-          <PageBackground />
-        </div> */}
-
-        {/* Main content */}
-        <div className="relative z-10 max-w-2xl mx-auto py-12 sm:py-24 px-6">
-          <GoogleAnalytics gaId="G-XVF0SFD4GW" />
-          <Script
-            id="microsoft-clarity"
-            strategy="afterInteractive"
-          >
-            {`
-              (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "p73rco1nfp");
-            `}
-          </Script>
-          <JsonLd />
-          <ScrollProgress />
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <TooltipProvider delayDuration={0}>
-              {children}
-              <Analytics />
-              <SpeedInsights />
-              <Navbar />
-              <CommandPalette />
-            </TooltipProvider>
-          </ThemeProvider>
+    <html lang="en" className={`${archivo.variable} ${plexMono.variable}`}>
+      <body>
+        <noscript>
+          <style>{`.rv,.drop{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <JsonLd />
+        <Header />
+        {children}
+        <div className="wrap">
+          <Footer />
         </div>
+        <GoogleAnalytics gaId="G-XVF0SFD4GW" />
+        <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "p73rco1nfp");
+        `}
+        </Script>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
