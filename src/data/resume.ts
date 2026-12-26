@@ -98,8 +98,9 @@ export const DATA = {
     { year: "2020", title: "Explore Intern, Microsoft", detail: "Built a student-focused video platform on Microsoft Stream.", logo: "/microsoft.png", href: "#work" },
     { year: "2021", title: "Software Engineer Intern, Microsoft", detail: "Built an FFmpeg filter that helped cut transcription costs by roughly 10%.", logo: "/microsoft.png", href: "#work" },
     { year: "2022", title: "Software Engineer, Microsoft", detail: "Joined full time and went on to help launch translations in 120+ languages.", logo: "/microsoft.png", href: "#work" },
-    { year: "2025", title: "Odyssey", detail: "Released a Bitcoin learning app for iOS and Android.", glyph: "OD", href: "#projects" },
-    { year: "2025", title: "HRZN", detail: "Started an open-source Bitcoin wallet.", glyph: "HZ", href: "#projects" },
+    { year: "2025", title: "Odyssey", detail: "Released a Bitcoin learning app for iOS and Android.", logo: "/projects/odyssey.png", app: true, href: "#projects" },
+    { year: "2025", title: "HRZN", detail: "Started an open-source Bitcoin wallet.", logo: "/projects/hrzn.png", app: true, href: "#projects" },
+    { year: "2026", title: "Compass", detail: "Launched a Bitcoin personal finance app for desktop and mobile.", logo: "/projects/compass.png", app: true, href: "#projects" },
   ],
   education: [
     {
@@ -121,8 +122,26 @@ export const DATA = {
   ],
   projects: [
     {
+      title: "Compass",
+      kind: "Bitcoin personal finance app for desktop and mobile",
+      logo: "/projects/compass.png",
+      href: "https://compassbtc.app/",
+      dates: "May 2026 - Present",
+      active: true,
+      description:
+        "A privacy-first finance app for Bitcoiners that tracks net worth, spending, and goals in sats, encrypted on your device. The app is closed source, but its security-critical core is open for anyone to audit.",
+      technologies: ["TypeScript", "React Native", "Expo", "Tauri"],
+      links: [
+        { type: "Website", href: "https://compassbtc.app/" },
+        { type: "App Store", href: "https://apps.apple.com/app/compass-bitcoin-finance-app/id6776933441" },
+        { type: "Google Play", href: "https://play.google.com/store/apps/details?id=com.hrznbtc.compass" },
+        { type: "Open-source core", href: "https://github.com/HRZN-BTC/compass-core" },
+      ],
+    },
+    {
       title: "Odyssey",
       kind: "Bitcoin learning app for iOS and Android",
+      logo: "/projects/odyssey.png",
       href: "https://www.odysseybtc.app/",
       dates: "August 2025 - Present",
       active: true,
@@ -160,6 +179,7 @@ export const DATA = {
     {
       title: "HRZN",
       kind: "Open-source Bitcoin wallet",
+      logo: "/projects/hrzn.png",
       href: "https://github.com/oogunjob/HRZN-Mobile-App",
       dates: "December 2025 - Present",
       active: true,

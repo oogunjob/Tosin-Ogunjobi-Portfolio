@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { DATA } from "@/data/resume";
 import { ProjectLinks } from "@/components/site/project-links";
@@ -23,7 +24,10 @@ export default function ProjectsPage() {
         <Reveal key={p.title} className="row">
           <p className="row-when">{p.dates.replace(" - ", " to ").replace("Present", "present")}</p>
           <div>
-            <h2>{p.title}</h2>
+            <div className="proj-title">
+              {"logo" in p && <Image src={p.logo} alt="" width={96} height={96} />}
+              <h2>{p.title}</h2>
+            </div>
             <p>{p.description}</p>
             <ul className="chips">
               {p.technologies.map((t) => (

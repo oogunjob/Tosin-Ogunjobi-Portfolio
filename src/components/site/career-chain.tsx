@@ -55,7 +55,7 @@ export function CareerChain() {
               <span className="drop">
                 <span className="cube">
                   <span className="face front">
-                    {"logo" in b ? <Image src={b.logo} alt="" width={96} height={96} /> : b.glyph}
+                    <Image className={"app" in b ? "app" : undefined} src={b.logo} alt="" width={96} height={96} />
                   </span>
                   <span className="face back" />
                   <span className="face right" />
