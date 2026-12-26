@@ -1,4 +1,30 @@
-/** Small looping illustrations for the two featured projects. */
+/** Small looping illustrations for the featured projects. */
+export function CompassArt() {
+  return (
+    <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g className="dial">
+        {Array.from({ length: 48 }, (_, i) => (
+          <line
+            key={i}
+            x1="240"
+            x2="240"
+            y1="26"
+            y2={i % 12 === 0 ? 50 : i % 4 === 0 ? 42 : 35}
+            className={i % 12 === 0 ? "tick tick-main" : "tick"}
+            transform={`rotate(${i * 7.5} 240 150)`}
+          />
+        ))}
+        <circle cx="240" cy="150" r="84" className="ring" />
+      </g>
+      <g className="needle">
+        <path d="M240 62 L258 150 H222 Z" className="north" />
+        <path d="M240 238 L258 150 H222 Z" className="south" />
+        <circle cx="240" cy="150" r="7" className="pivot" />
+      </g>
+    </svg>
+  );
+}
+
 export function OdysseyArt() {
   const path = "M20 150 C 90 150, 80 60, 160 60 S 230 140, 300 120 S 370 30, 460 40";
   return (

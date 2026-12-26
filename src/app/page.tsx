@@ -4,7 +4,7 @@ import Link from "next/link";
 import { DATA } from "@/data/resume";
 import { CareerChain } from "@/components/site/career-chain";
 import { Hero } from "@/components/site/hero";
-import { HrznArt, OdysseyArt } from "@/components/site/project-art";
+import { CompassArt, HrznArt, OdysseyArt } from "@/components/site/project-art";
 import { ProjectLinks } from "@/components/site/project-links";
 import { Reveal, Section } from "@/components/site/reveal";
 import { Spine } from "@/components/site/spine";
@@ -16,6 +16,7 @@ const GithubContributions = dynamic(
 );
 
 const ART: Record<string, { className: string; node: React.ReactNode }> = {
+  Compass: { className: "art-compass", node: <CompassArt /> },
   Odyssey: { className: "art-odyssey", node: <OdysseyArt /> },
   HRZN: { className: "art-hrzn", node: <HrznArt /> },
 };
@@ -70,7 +71,10 @@ export default function Page() {
               <article className="proj" key={p.title}>
                 <div className={`proj-art ${ART[p.title]?.className ?? ""}`}>{ART[p.title]?.node}</div>
                 <div className="proj-body">
-                  <h3>{p.title}</h3>
+                  <div className="proj-title">
+                    {"logo" in p && <Image src={p.logo} alt="" width={96} height={96} />}
+                    <h3>{p.title}</h3>
+                  </div>
                   <p className="proj-when">
                     {"kind" in p && `${p.kind}, `}
                     {p.dates.replace(" - Present", " to present")}

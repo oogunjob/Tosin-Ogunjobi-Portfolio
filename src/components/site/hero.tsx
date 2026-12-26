@@ -71,7 +71,7 @@ export function Hero() {
           </h1>
           <p className="lede">
             I build backend services, APIs, and mobile products that hold up in production. At Microsoft I&apos;ve worked
-            on features used by millions of people. On my own time I build Bitcoin apps in the open.
+            on features used by millions of people. On my own time I design and ship Bitcoin apps.
           </p>
         </div>
         <div className="shot">
