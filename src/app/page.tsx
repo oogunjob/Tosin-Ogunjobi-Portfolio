@@ -119,7 +119,15 @@ export default function Page() {
       </Section>
 
       <Section id="commits" title="Commits" tag="Live from GitHub">
-        <GithubContributions />
+        <a
+          className="commits-link"
+          href="https://github.com/oogunjob"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View my GitHub profile"
+        >
+          <GithubContributions />
+        </a>
       </Section>
 
       <Section id="contact" title="Contact">
