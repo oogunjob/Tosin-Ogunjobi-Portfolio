@@ -34,11 +34,11 @@ export const DATA = {
   contact: {
     email: "oogunjob@gmail.com",
     social: [
-      { name: "LinkedIn", handle: "oluwatosin-ogunjobi", url: "https://www.linkedin.com/in/oluwatosin-ogunjobi/" },
-      { name: "YouTube", handle: "@tosinxogunjobi", url: "https://www.youtube.com/@tosinxogunjobi" },
-      { name: "X", handle: "@tosinxogunjobi", url: "https://x.com/tosinxogunjobi" },
-      { name: "Instagram", handle: "@tosinxogunjobi", url: "https://www.instagram.com/tosinxogunjobi/" },
-      { name: "GitHub", handle: "oogunjob", url: "https://github.com/oogunjob" },
+      { name: "LinkedIn", icon: "/social/linkedin.svg", handle: "oluwatosin-ogunjobi", url: "https://www.linkedin.com/in/oluwatosin-ogunjobi/" },
+      { name: "YouTube", icon: "/social/youtube.svg", handle: "@tosinxogunjobi", url: "https://www.youtube.com/@tosinxogunjobi" },
+      { name: "X", icon: "/social/x.svg", handle: "@tosinxogunjobi", url: "https://x.com/tosinxogunjobi" },
+      { name: "Instagram", icon: "/social/instagram.svg", handle: "@tosinxogunjobi", url: "https://www.instagram.com/tosinxogunjobi/" },
+      { name: "GitHub", icon: "/social/github.svg", handle: "oogunjob", url: "https://github.com/oogunjob" },
     ],
   },
   work: [

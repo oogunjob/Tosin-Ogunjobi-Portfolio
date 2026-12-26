@@ -144,7 +144,11 @@ export default function Page() {
           <div className="socials">
             {DATA.contact.social.map((s) => (
               <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">
-                {s.name}
+                <span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={s.icon} alt="" width={20} height={20} />
+                  {s.name}
+                </span>
                 <em>{s.handle}</em>
               </a>
             ))}
